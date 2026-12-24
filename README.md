@@ -18,9 +18,11 @@ Der Workflow `.github/workflows/ios-build.yml` baut die App bei jedem Push auf `
 1. App-Icon erzeugen (`python3 tools/make_icon.py`)
 2. Xcode-Projekt mit XcodeGen erzeugen
 3. App ohne Signatur für das iPhone bauen
-4. Die unsignierte IPA als Artefakt `BoostBox-unsigned-ipa` hochladen
+4. Die unsignierte IPA als Artefakt hochladen
 
-Das Ergebnis findest du auf GitHub: **Actions > Build iOS app > letzter Lauf > Artifacts > BoostBox-unsigned-ipa**.
+Der Workflow startet den Build gleichzeitig auf vier Runnern (`macos-15-intel`, `macos-26-intel`, `macos-26`, `macos-15`). GitHub hat oft zu wenig macOS-Runner. So bekommt der Build schneller einen freien Runner. Jeder erfolgreiche Runner lädt ein Artefakt mit seinem Namen hoch, z. B. `BoostBox-unsigned-ipa-macos-15-intel`.
+
+Das Ergebnis findest du auf GitHub: **Actions > Build iOS app > letzter erfolgreicher Lauf > Artifacts**.
 
 Die IPA ist **nicht signiert**. iOS installiert sie nicht direkt. Du musst sie zuerst mit deiner Apple-ID signieren, zum Beispiel mit Sideloadly, AltStore oder Feather. Das geht auf Windows oder Mac.
 
